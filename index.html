@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Of Code • Software Engineering & Digital Transformation</title>
+    
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- CSS - IMPORTANT: Use data-trunk -->
+    <link rel="stylesheet" href="/styles-2c8b025c78b871c7.css" integrity="sha384-2PXpbYr421v2dSPKxovIbUWKjZF9ejmWbl4RG6Tm+P+mbKowfYOab0RpsBDRnYt2"/>
+<link rel="modulepreload" href="/of-code-e9e6ce3a1bf0b45c.js" crossorigin="anonymous" integrity="sha384-4jfa4lpN7gtQLnxEOQh/7zPlP9mH9ec6VZrzcY7BE7X0BPzEinRoHHr56AXkEAHI"><link rel="preload" href="/of-code-e9e6ce3a1bf0b45c_bg.wasm" crossorigin="anonymous" integrity="sha384-yMRVoOAG/Mi7gP+CMhviDXDOAtgKt0JvFs+sYkKa5Qp2Hm8y2unk/QPSu+bfdSrw" as="fetch" type="application/wasm"></head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loading-container">
+            <div class="loading-logo">
+                <span class="loading-logo-text">◈</span>
+            </div>
+            <h1 class="loading-title">Of Code</h1>
+            <p class="loading-tagline">Software Engineering & Digital Transformation</p>
+            <div class="loading-spinner">
+                <div class="spinner"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- App mounts here -->
+    <div id="app"></div>
+
+    <script>
+        // Hide loading screen after 3 seconds
+        setTimeout(() => {
+            const loading = document.getElementById('loading-screen');
+            if (loading) {
+                loading.style.opacity = '0';
+                loading.style.transition = 'opacity 0.8s ease';
+                setTimeout(() => {
+                    loading.style.display = 'none';
+                }, 800);
+            }
+        }, 3000);
+    </script>
+
+    <script type="module">
+        import init from './target/wasm32-unknown-unknown/debug/of_code.js';
+        
+        try {
+            await init();
+        } catch (error) {
+            console.error('Failed to start app:', error);
+            // Still hide loading screen
+            const loading = document.getElementById('loading-screen');
+            if (loading) {
+                loading.style.opacity = '0';
+                loading.style.transition = 'opacity 0.8s ease';
+                setTimeout(() => {
+                    loading.style.display = 'none';
+                }, 800);
+            }
+        }
+    </script>
+
+<script type="module">
+import init, * as bindings from '/of-code-e9e6ce3a1bf0b45c.js';
+const wasm = await init({ module_or_path: '/of-code-e9e6ce3a1bf0b45c_bg.wasm' });
+
+
+window.wasmBindings = bindings;
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script></body>
+</html>
