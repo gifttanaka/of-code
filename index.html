@@ -9,8 +9,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     
     <!-- CSS - IMPORTANT: Use data-trunk -->
-    <link rel="stylesheet" href="/styles-2c8b025c78b871c7.css" integrity="sha384-2PXpbYr421v2dSPKxovIbUWKjZF9ejmWbl4RG6Tm+P+mbKowfYOab0RpsBDRnYt2"/>
-<link rel="modulepreload" href="/of-code-e9e6ce3a1bf0b45c.js" crossorigin="anonymous" integrity="sha384-4jfa4lpN7gtQLnxEOQh/7zPlP9mH9ec6VZrzcY7BE7X0BPzEinRoHHr56AXkEAHI"><link rel="preload" href="/of-code-e9e6ce3a1bf0b45c_bg.wasm" crossorigin="anonymous" integrity="sha384-yMRVoOAG/Mi7gP+CMhviDXDOAtgKt0JvFs+sYkKa5Qp2Hm8y2unk/QPSu+bfdSrw" as="fetch" type="application/wasm"></head>
+    <link rel="stylesheet" href="/of-code/styles-2c8b025c78b871c7.css" integrity="sha384-2PXpbYr421v2dSPKxovIbUWKjZF9ejmWbl4RG6Tm+P+mbKowfYOab0RpsBDRnYt2"/>
+<link rel="modulepreload" href="/of-code/of-code-e9e6ce3a1bf0b45c.js" crossorigin="anonymous" integrity="sha384-4jfa4lpN7gtQLnxEOQh/7zPlP9mH9ec6VZrzcY7BE7X0BPzEinRoHHr56AXkEAHI"><link rel="preload" href="/of-code/of-code-e9e6ce3a1bf0b45c_bg.wasm" crossorigin="anonymous" integrity="sha384-yMRVoOAG/Mi7gP+CMhviDXDOAtgKt0JvFs+sYkKa5Qp2Hm8y2unk/QPSu+bfdSrw" as="fetch" type="application/wasm"></head>
 <body>
     <!-- Loading Screen -->
     <div id="loading-screen">
@@ -63,8 +63,8 @@
     </script>
 
 <script type="module">
-import init, * as bindings from '/of-code-e9e6ce3a1bf0b45c.js';
-const wasm = await init({ module_or_path: '/of-code-e9e6ce3a1bf0b45c_bg.wasm' });
+import init, * as bindings from '/of-code/of-code-e9e6ce3a1bf0b45c.js';
+const wasm = await init({ module_or_path: '/of-code/of-code-e9e6ce3a1bf0b45c_bg.wasm' });
 
 
 window.wasmBindings = bindings;
